@@ -3,10 +3,13 @@ import numpy as np
 import json
 from ultralytics import YOLO
 
-IMAGE_PATH = "../source_data/sample_malam.jpg"
-OUTPUT_JSON = "../conf/calibration_final.json"
-MODEL_PATH = "../model/best.pt"
+# IMAGE_PATH = "../source_data/sample_siang_cerah.jpg"
+# OUTPUT_JSON = "../conf/calibration_final.json"
+# MODEL_PATH = "../model/best.pt"
 
+IMAGE_PATH = "source_data/sample_siang_cerah.jpg"
+OUTPUT_JSON = "conf/calibration_final.json"
+MODEL_PATH = "model/best.pt"
 
 def order_points(pts):
     """

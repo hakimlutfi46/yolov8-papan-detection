@@ -9,10 +9,10 @@ import glob
 import pandas as pd
 
 # --- KONFIGURASI ---
-SOURCE_FOLDER = "18-04-2026/cctv_logs"       
+SOURCE_FOLDER = "source_data/"       
 CSV_OUTPUT = "18-04-2026/data.csv"    
 IMAGE_OUTPUT_FOLDER = "18-04-2026/processed_images/" 
-CALIB_FILE = "calibration_final.json"     
+CALIB_FILE = "conf/calibration_final.json"     
 INPUT_TIMEZONE = "WIB"              
 
 # --- DEFINISI ZONA WAKTU ---

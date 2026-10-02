@@ -11,11 +11,16 @@ import matplotlib.pyplot as plt
 
 
 # --- KONFIGURASI PATH & SISTEM ---
-SOURCE_FOLDER = "../source_data"       
-CSV_OUTPUT = "../output_data/data.csv"    
-IMAGE_OUTPUT_FOLDER = "../output_data/processed_images/" 
-CALIB_FILE = "../conf/calibration_final.json"     
+SOURCE_FOLDER = "source_data"       
+CSV_OUTPUT = "output_data/data.csv"    
+IMAGE_OUTPUT_FOLDER = "output_data/processed_images/" 
+CALIB_FILE = "conf/calibration_final.json"     
 INPUT_TIMEZONE = "WIB"
+# SOURCE_FOLDER = "../source_data"       
+# CSV_OUTPUT = "../output_data/data.csv"    
+# IMAGE_OUTPUT_FOLDER = "../output_data/processed_images/" 
+# CALIB_FILE = "../conf/calibration_final.json"     
+# INPUT_TIMEZONE = "WIB"
 
 # --- DEFINISI ZONA WAKTU ---
 UTC = timezone.utc
