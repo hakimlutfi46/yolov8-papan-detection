@@ -1,0 +1,7 @@
+timestamp,filename,conf,terlihat_%,terlihat_yolo_%,terendam,level_m,status,catatan
+2026-01-08 06:23:36,20260107_232336.jpg,0.95,100.0,98.3,False,,AMAN,Papan kering
+2026-01-08 08:54:25,20260108_015425.jpg,0.87,100.0,96.2,False,,AMAN,Papan kering
+2026-01-08 17:57:52,20260108_105752.jpg,0.95,77.1,78.6,True,0.511,NORMAL,Papan terendam sebagian
+,sample_malam.jpg,0.97,100.0,98.0,False,,AMAN,Papan kering
+,sample_siang_cerah.jpg,0.97,100.0,100.0,False,,AMAN,Papan kering
+,sample_sore.jpg,0.97,100.0,101.1,False,,AMAN,Papan kering
