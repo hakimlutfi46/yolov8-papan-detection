@@ -1,1 +1,5 @@
 venv/
+Trash/
+training/dataset/
+training/runs/
+training/*.pt
