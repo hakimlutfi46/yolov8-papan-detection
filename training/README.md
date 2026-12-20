@@ -122,7 +122,15 @@ Cek a–d lolos = environment siap. Saat training pertama `yolov8n.pt` (±6 MB) 
 
 ## 2. Dataset (foto belum berlabel)
 
-1. Salin semua foto ke `training/raw/images/`:
+1. Foto sumber sangat banyak (misalnya 25.000 foto CCTV)? Pilih sebagian secara merata dengan tool:
+   - simpan semua foto di folder **di luar** `training/raw/` (misalnya `F:\Yolo\foto_semua`);
+   - ubah `SOURCE_DIR` (folder itu) dan `TARGET_COUNT` (jumlah foto, misalnya 500) di bagian atas
+     `training/tools/select_images.py`;
+   - jalankan `python training/tools/select_images.py`.
+
+   Foto diurutkan berdasarkan nama (= urutan waktu), diambil 1 dari setiap N foto, lalu disalin ke
+   `training/raw/images/` (folder sumber tidak diubah; `raw/images/` harus kosong dulu).
+   Atau salin manual ke `training/raw/images/`:
    - langsung di folder itu, **tanpa subfolder** (subfolder tidak dibaca);
    - format `.jpg`, `.jpeg`, `.png`, `.bmp`; nama file unik;
    - target 150–300 foto, kondisi beragam (siang/sore/malam, air tinggi/rendah, sudut beda);
