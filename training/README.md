@@ -22,28 +22,35 @@ training/
 
 ## 1. Setup PC (sekali saja)
 
-### 1.1 Program
+Alurnya: **cek PC → install yang kurang → cek hasil install**. Jalankan perintah di terminal (PowerShell / CMD).
+Setiap cek harus lolos sebelum lanjut ke langkah berikutnya.
 
-| Program | Catatan |
-|---|---|
-| Python 3.11 | samakan dengan laptop; saat install centang **Add Python to PATH** |
-| Git | untuk clone repo |
-| Driver NVIDIA terbaru | cek di terminal: `nvidia-smi` harus menampilkan nama GPU |
-| VS Code + extension **Python** dan **Jupyter** | untuk membuka notebook |
-| X-AnyLabeling | koreksi label (membaca label YOLO langsung); alternatif: Roboflow, CVAT |
+### 1.1 Cek sebelum install
 
-### 1.2 Repo
+| Cek | Perintah | Lolos bila | Tidak lolos |
+|---|---|---|---|
+| Python | `python --version` | `Python 3.11.x` | install Python 3.11, centang **Add Python to PATH** |
+| Git | `git --version` | muncul versi git | install Git |
+| Driver GPU | `nvidia-smi` | muncul nama GPU dan `CUDA Version: XX.X` | install/update driver NVIDIA |
+| VS Code | buka VS Code → Extensions | extension **Python** dan **Jupyter** terpasang | install kedua extension |
+
+Catat angka `CUDA Version` dari `nvidia-smi`: itu versi CUDA **tertinggi** yang didukung driver,
+dipakai untuk memilih PyTorch di 1.3.
+
+Alat label: **X-AnyLabeling** (membaca label YOLO langsung); alternatif Roboflow atau CVAT.
+
+### 1.2 Ambil repo
 
 ```
 git clone https://github.com/hakimlutfi46/yolov8-papan-detection.git
 cd yolov8-papan-detection
 ```
 
-Sudah pernah clone: cukup `git pull`.
+Sudah pernah clone: cukup `git pull`. Semua perintah berikutnya dijalankan dari folder ini (root repo).
 
-### 1.3 Paket Python
+### 1.3 Install paket Python
 
-Dari root repo, **urutan penting**:
+**Urutan penting:**
 
 ```
 python -m venv venv
@@ -52,20 +59,56 @@ venv\Scripts\pip install -r requirements.txt ipykernel
 ```
 
 - `<versi-cuda>` (contoh `cu126`): ambil dari https://pytorch.org/get-started/locally/ (Windows, Pip, CUDA).
-- Torch CUDA **harus duluan**. Kalau `requirements.txt` duluan, `ultralytics` memasang torch versi CPU
-  (perbaikannya: ulangi baris torch dengan tambahan `--force-reinstall`).
+  Pilih versi CUDA yang **sama atau lebih rendah** dari `CUDA Version` di `nvidia-smi`.
+- Torch CUDA **harus duluan**. Kalau `requirements.txt` duluan, `ultralytics` memasang torch versi CPU.
 - `requirements.txt` = `ultralytics`, `opencv-python`, `numpy`, `pandas`, `matplotlib`.
   `ipykernel` supaya venv bisa dipilih sebagai kernel notebook.
 
-### 1.4 Cek
+### 1.4 Cek setelah install
+
+**a. PyTorch melihat GPU**
 
 ```
-venv\Scripts\python -c "import torch, ultralytics; print(torch.cuda.is_available(), ultralytics.__version__)"
+venv\Scripts\python -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0))"
 ```
 
-Harus `True` + versi ultralytics. `False` → cek driver (`nvidia-smi`) lalu ulangi install torch CUDA.
+Lolos: versi berakhiran `+cuXXX`, lalu `True`, lalu nama GPU.
+Tidak lolos (`+cpu`, `False`, atau error): install ulang torch CUDA dengan tambahan `--force-reinstall`:
 
-Butuh internet sekali saat training pertama: `yolov8n.pt` (±6 MB) diunduh otomatis.
+```
+venv\Scripts\pip install torch torchvision --index-url https://download.pytorch.org/whl/<versi-cuda> --force-reinstall
+```
+
+**b. Cek bawaan Ultralytics**
+
+```
+venv\Scripts\yolo checks
+```
+
+Lolos:
+- baris pertama `... torch-<versi>+cuXXX CUDA:0 (<nama GPU>, <memori>)`, bukan `+cpu CPU (...)`;
+- `GPU` berisi nama GPU, `GPU count` = 1, `CUDA` berisi versi (bukan `None`);
+- daftar paket di bawahnya tanpa tanda ❌ atau `WARNING`.
+
+Tidak lolos: torch `+cpu` / `CUDA None` → ulangi a; ada paket ❌ → `venv\Scripts\pip install -r requirements.txt`.
+
+**c. Model jalan di GPU** (model lama + 1 foto contoh)
+
+```
+venv\Scripts\yolo predict model=model/best.pt source=source_data/sample_sore.jpg device=0
+```
+
+Lolos: output menulis `1 peil_schaal` tanpa error. Gambar hasil tersimpan di `runs/detect/predict/`
+(hanya untuk cek, boleh dihapus; tidak masuk git).
+
+**d. Kernel notebook**
+
+Buka `training/01_preparation.ipynb` di VS Code → **Select Kernel** (kanan atas) → pilih `venv`.
+Jalankan sel 1.1 dan 1.2.
+Lolos: tidak ada error import dan `Folder proyek` menunjuk ke root repo.
+Tidak lolos: `venv` tidak muncul di daftar kernel → pastikan `ipykernel` terpasang (1.3), lalu restart VS Code.
+
+Cek a–d lolos = environment siap. Saat training pertama `yolov8n.pt` (±6 MB) diunduh otomatis (butuh internet).
 
 ## 2. Dataset (foto belum berlabel)
 

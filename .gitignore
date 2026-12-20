@@ -3,3 +3,4 @@ Trash/
 training/dataset/
 training/runs/
 training/*.pt
+runs/
